@@ -124,6 +124,7 @@ spec:
                   - policy-reporter
                   - shop
                   - iot-s
+                  - iot-w
     - name: websecure
       protocol: HTTPS
       port: 9443
@@ -145,6 +146,7 @@ spec:
                   - policy-reporter
                   - shop
                   - iot-s
+                  - iot-w
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: Gateway
