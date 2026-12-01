@@ -37,7 +37,7 @@ spec:
   dnsNames:
   - '*.pipenberg.eu'
   issuerRef:
-    kind: Issuer
+    kind: ClusterIssuer
     name: le-issuer
   secretName: star-pipenberg-eu
 ---
@@ -51,7 +51,7 @@ spec:
   dnsNames:
   - 'acme.pipenberg.eu'
   issuerRef:
-    kind: Issuer
+    kind: ClusterIssuer
     name: le-issuer
   secretName: acme-dns-server
 ---
