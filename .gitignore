@@ -1,3 +1,4 @@
+tofu/.terraform/
 tofu/environments/*/.terraform/
 tofu/environments/*/.envrc
 tofu/environments/*/terraform.tfstate

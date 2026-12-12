@@ -206,6 +206,7 @@ resource "talos_machine" "cp_config_apply" {
   image = each.value.talos.talos_image != null ? each.value.talos.talos_image : var.talos_image
   kubeconfig_wo = ephemeral.talos_cluster_kubeconfig.this.kubeconfig_raw
   drain_on_upgrade = true
+  drain_timeout = "60m"
   ignore_kubernetes_upgrade_drift = true
 }
 
@@ -217,6 +218,7 @@ resource "talos_machine" "worker_config_apply" {
   image = each.value.talos.talos_image != null ? each.value.talos.talos_image : var.talos_image
   kubeconfig_wo = ephemeral.talos_cluster_kubeconfig.this.kubeconfig_raw
   drain_on_upgrade = true
+  drain_timeout = "60m"
   ignore_kubernetes_upgrade_drift = true
 }
 
