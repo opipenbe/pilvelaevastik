@@ -267,7 +267,7 @@ resource "local_file" "talosconfig" {
   content  = data.talos_client_configuration.talosconfig.talos_config
 }
 
-resource "time_sleep" "bootstrap_wait_90_seconds" {
-  create_duration = "90s"
-  depends_on = [ data.talos_cluster_health.health ]
-}
+#resource "time_sleep" "bootstrap_wait_90_seconds" {
+#  create_duration = "90s"
+#  depends_on = [ data.talos_cluster_health.health ]
+#}
