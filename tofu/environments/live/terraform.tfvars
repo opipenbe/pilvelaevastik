@@ -18,83 +18,6 @@ vms = {
       talos_image = "factory.talos.dev/metal-installer/88d1f7a5c4f1d3aba7df787c448c1d3d008ed29cfb34af53fa0df4336a56040b:v1.15.0"
     }
   },
-#  "t-cp2.pipenberg.eu" = {
-#    memory = "4096"
-#    cpus = "4"
-#    ip = "172.16.90.12"
-#    network_cidr = "24"
-#    dns_server1 = "172.16.90.1"
-#    dns_server2 = "172.16.90.2"
-#    ntp_servers = ["172.16.90.1"]
-#    gw_ip = "172.16.90.1"
-#    root_disk_size = "102400"
-#        
-#    "pve" = {
-#      node_name = "b-hv"
-#      vm_storage = "ssd"
-#      template_storage = "local"
-#    },
-#    
-#    labels = {
-#          "topology.kubernetes.io/zone" = "b"
-#        },
-#    "talos" = {
-#      node_role = "control-plane",
-#      enable_systemdisk_encryption = true
-#      talos_image = "factory.talos.dev/nocloud-installer-secureboot/48543e3f1d9a047be0aef499aa4c901ad1608294c426ebe88b574c1e38cbb4be:v1.14.1"
-#    }
-#  },
-#  "t-cp3.pipenberg.eu" = {
-#    memory = "4096"
-#    cpus = "4"
-#    ip = "172.16.90.13"
-#    network_cidr = "24"
-#    dns_server1 = "172.16.90.1"
-#    dns_server2 = "172.16.90.2"
-#    ntp_servers = ["172.16.90.1"]
-#    gw_ip = "172.16.90.1"
-#    root_disk_size = "102400"
-#        
-#    "pve" = {
-#      node_name = "c-hv"
-#      vm_storage = "ssd"
-#      template_storage = "local"
-#    },    
-#    labels = {
-#          "topology.kubernetes.io/zone" = "c"
-#        },
-#    "talos" = {
-#      node_role = "control-plane",
-#      enable_systemdisk_encryption = true
-#      talos_image = "factory.talos.dev/nocloud-installer-secureboot/48543e3f1d9a047be0aef499aa4c901ad1608294c426ebe88b574c1e38cbb4be:v1.14.1"
-#    }
-#  },
-#  "t-w1.pipenberg.eu" = {
-#    memory = "2048"
-#    cpus = "2"
-#    ip = "172.16.90.14"
-#    network_cidr = "24"
-#    dns_server1 = "172.16.90.1"
-#    dns_server2 = "172.16.90.2"
-#    ntp_servers = ["172.16.90.1"]
-#    gw_ip = "172.16.90.1"
-#    root_disk_size = "102400"
-#    "pve" = {
-#      node_name = "b-hv"
-#      vm_storage = "ssd"
-#      template_storage = "local"
-#    },
-#    labels = {
-#          "topology.kubernetes.io/zone" = "b",
-#        },
-#    "talos" = {
-#      node_role = "worker"
-#      enable_systemdisk_encryption = true
-#    }
-#    "kubernetes" = {
-#      infra_node = false
-#    }
-#  },
   "t-w2.pipenberg.eu" = {
     memory = "6192"
     cpus = "4"
@@ -118,6 +41,7 @@ vms = {
     "talos" = {
       node_role = "worker"
       enable_systemdisk_encryption = false
+      user_volume_name = "longhorn"
     }
     "kubernetes" = {
       infra_node = true
@@ -147,6 +71,7 @@ vms = {
     "talos" = {
       node_role = "worker"
       enable_systemdisk_encryption = true
+      user_volume_name = "longhorn"
     }
     "kubernetes" = {
       infra_node = true
@@ -177,6 +102,7 @@ vms = {
     "talos" = {
       node_role = "worker"
       enable_systemdisk_encryption = false
+      raw_volume_name = "rawfile"
     }
   },
   "t-w5.pipenberg.eu" = {
@@ -203,33 +129,9 @@ vms = {
     "talos" = {
       node_role = "worker"
       enable_systemdisk_encryption = false
+      raw_volume_name = "rawfile"
     }
   }
-#  "t-w6.pipenberg.eu" = {
-#    memory = "2048"
-#    cpus = "2"
-#    ip = "172.16.90.19"
-#    network_cidr = "24"
-#    dns_server1 = "172.16.90.1"
-#    dns_server2 = "172.16.90.2"
-#    ntp_servers = ["172.16.90.1"]
-#    gw_ip = "172.16.90.1"
-#    root_disk_size = "102400"
-#        
-#    "pve" = {
-#      node_name = "c-hv"
-#      vm_storage = "ssd"
-#      template_storage = "local"
-#    },
-#    labels = {
-#          "topology.kubernetes.io/zone" = "c",
-#          "node.longhorn.io/create-default-disk" = false
-#        },
-#    "talos" = {
-#      node_role = "worker"
-#      enable_systemdisk_encryption = true
-#    }
-#  }
 }
 ### TOFU ###
 tofu_s3_backend_bucket = "tclu-tofu"

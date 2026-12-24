@@ -160,10 +160,12 @@ data "talos_machine_configuration" "worker" {
     }),
     templatefile("${path.module}/templates/worker-kernel-module.yaml", {
     }),
-    # Conditionally include the worker data disk patch
-    coalesce(try(each.value.data_disk1_size, null), 0) > 0 ?
-    templatefile("${path.module}/templates/worker-disk-patch.yaml", {
-      data_disk1_size = coalesce(try(each.value.data_disk1_size, null), 0)
+    coalesce(each.value.data_disk1_size, 0) > 0 && (
+      trimspace(each.value.talos.user_volume_name) != "" || trimspace(each.value.talos.raw_volume_name) != ""
+    ) ? templatefile("${path.module}/templates/worker-disk-patch.yaml", {
+      volume_kind     = trimspace(each.value.talos.raw_volume_name) != "" ? "RawVolumeConfig" : "UserVolumeConfig"
+      volume_name     = coalesce(trimspace(each.value.talos.raw_volume_name), trimspace(each.value.talos.user_volume_name))
+      data_disk1_size = each.value.data_disk1_size
     }) : null,
     templatefile("${path.module}/templates/registry-mirror.yaml", {
       image_registry_mirror = var.image_registry_mirror

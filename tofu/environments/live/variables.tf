@@ -36,6 +36,8 @@ variable "vms" {
       node_role             = optional(string)
       enable_systemdisk_encryption = optional(bool, false)
       talos_image = optional(string)
+      user_volume_name = optional(string)
+      raw_volume_name = optional(string)
     }))
 
     # Kubernetes settings

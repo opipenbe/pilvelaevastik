@@ -1,7 +1,7 @@
 ---
 apiVersion: v1alpha1
-kind: UserVolumeConfig
-name: longhorn # name is used to identify the volume /var/mnt/<name>
+kind: ${volume_kind}
+name: ${jsonencode(volume_name)}
 provisioning:
   diskSelector:
     match: '!system_disk'
@@ -11,5 +11,5 @@ provisioning:
 # in case of single disk
 #apiVersion: v1alpha1
 #kind: UserVolumeConfig
-#name: longhorn # name is used to identify the volume /var/mnt/<name>
+#name: <name>
 #volumeType: directory

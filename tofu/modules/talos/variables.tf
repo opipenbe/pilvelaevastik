@@ -47,10 +47,21 @@ variable "vms" {
       node_role  = optional(string)
       enable_systemdisk_encryption = optional(bool, false)
       talos_image = optional(string)
+      user_volume_name = optional(string, "")
+      raw_volume_name = optional(string, "")
     }))
     # Kubernetes settings
     kubernetes = optional(object({
       infra_node = optional(bool, false)
     }))
   }))
+
+  validation {
+    condition = alltrue([
+      for vm in var.vms :
+      trimspace(vm.talos.user_volume_name) == "" || trimspace(vm.talos.raw_volume_name) == ""
+      if vm.talos != null
+    ])
+    error_message = "Set only one of talos.user_volume_name or talos.raw_volume_name per VM."
+  }
 }
