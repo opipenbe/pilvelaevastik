@@ -83,12 +83,16 @@ spec:
   timeout: 15m
   values:
     linstorCluster:
-      nodeAffinity:
-        nodeSelectorTerms:
-          - matchExpressions:
-              - key: kubernetes.io/hostname
-                operator: In
-                values: [t-w4, t-w5]
+      tolerations:
+        - key: "node-role.kubernetes.io/infra"
+          operator: "Exists"
+          effect: "NoSchedule"
+      #nodeAffinity:
+      #  nodeSelectorTerms:
+      #    - matchExpressions:
+      #        - key: kubernetes.io/hostname
+      #          operator: In
+      #          values: [t-w4, t-w5]
     linstorSatelliteConfigurations:
       - name: talos-zfs
         storagePools:
