@@ -141,3 +141,4 @@ spec:
           linstor.csi.linbit.com/storagePool: piraeus-zfs
           linstor.csi.linbit.com/placementCount: "2"
           linstor.csi.linbit.com/replicasOnDifferent: topology.kubernetes.io/zone
+          linstor.csi.linbit.com/allowRemoteVolumeAccess: "false"
