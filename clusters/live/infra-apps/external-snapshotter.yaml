@@ -5,8 +5,8 @@ metadata:
   name: external-snapshotter
   namespace: flux-system
 spec:
-  dependsOn:
-    - name: longhorn
+  #dependsOn:
+  #  - name: longhorn
   interval: 720m0s
   sourceRef:
     kind: GitRepository
