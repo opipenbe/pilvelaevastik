@@ -176,6 +176,5 @@ specs:
             - flux-system
             - istio-system
             - kube-system
-            - longhorn-system
             - piraeus-datastore
             - velero
