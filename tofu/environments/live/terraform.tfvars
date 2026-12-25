@@ -103,6 +103,7 @@ vms = {
       node_role = "worker"
       enable_systemdisk_encryption = false
       raw_volume_name = "rawfile"
+      talos_image = "factory.talos.dev/nocloud-installer/1bf1fbf1ed92a9b9ab1e3e0c073ed1bb3601d72319934b91ae279746a854c0c3:v1.15.0"
     }
   },
   "t-w5.pipenberg.eu" = {
@@ -130,6 +131,7 @@ vms = {
       node_role = "worker"
       enable_systemdisk_encryption = false
       raw_volume_name = "rawfile"
+      talos_image = "factory.talos.dev/nocloud-installer/1bf1fbf1ed92a9b9ab1e3e0c073ed1bb3601d72319934b91ae279746a854c0c3:v1.15.0"
     }
   }
 }
