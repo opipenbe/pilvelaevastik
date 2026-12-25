@@ -28,7 +28,7 @@ vms = {
     ntp_servers = ["172.16.90.1"]
     gw_ip = "172.16.90.1"
     root_disk_size = "102400"  
-    data_disk1_size = "153600"    
+    #data_disk1_size = "153600"    
     "pve" = {
       node_name = "b-hv"
       vm_storage = "ssd"
@@ -41,7 +41,7 @@ vms = {
     "talos" = {
       node_role = "worker"
       enable_systemdisk_encryption = false
-      user_volume_name = "longhorn"
+      #user_volume_name = "longhorn"
     }
     "kubernetes" = {
       infra_node = true
@@ -57,7 +57,7 @@ vms = {
     ntp_servers = ["172.16.90.1"]
     gw_ip = "172.16.90.1"
     root_disk_size = "102400"  
-    data_disk1_size = "153600"   
+    #data_disk1_size = "153600"   
     "pve" = {
       node_name = "c-hv"
       vm_storage = "ssd"
@@ -71,7 +71,7 @@ vms = {
     "talos" = {
       node_role = "worker"
       enable_systemdisk_encryption = true
-      user_volume_name = "longhorn"
+      #user_volume_name = "longhorn"
     }
     "kubernetes" = {
       infra_node = true
@@ -103,7 +103,6 @@ vms = {
       node_role = "worker"
       enable_systemdisk_encryption = false
       raw_volume_name = "rawfile"
-      talos_image = "factory.talos.dev/nocloud-installer/1bf1fbf1ed92a9b9ab1e3e0c073ed1bb3601d72319934b91ae279746a854c0c3:v1.15.0"
     }
   },
   "t-w5.pipenberg.eu" = {
@@ -131,7 +130,6 @@ vms = {
       node_role = "worker"
       enable_systemdisk_encryption = false
       raw_volume_name = "rawfile"
-      talos_image = "factory.talos.dev/nocloud-installer/1bf1fbf1ed92a9b9ab1e3e0c073ed1bb3601d72319934b91ae279746a854c0c3:v1.15.0"
     }
   }
 }
@@ -144,7 +142,7 @@ talos_k8s_cluster_endpoint = "https://t-clu.pipenberg.eu:6443"
 talos_k8s_cluster_vip = "172.16.90.10"
 image_registry_mirror = "https://registry.pipenberg.eu"
 talos_version = "1.14.1"
-talos_image = "factory.talos.dev/nocloud-installer/94594e93c49290ea8e249b18305392ed73694e4c20c867df6237a0e530d8936f:v1.15.0"
+talos_image = "factory.talos.dev/nocloud-installer/1bf1fbf1ed92a9b9ab1e3e0c073ed1bb3601d72319934b91ae279746a854c0c3:v1.15.0"
 k8s_version = "1.38.0"
 k8s_host_network = "172.16.90.0/24"
 mgmt_network = "172.16.88.0/24"
